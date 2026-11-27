@@ -2,6 +2,13 @@
 
 **A DFT study of diamond for NV-center quantum technologies.**
 
+> **Status: finished.** The full study, from bulk diamond to the NV⁻ center,
+> is summarized in the poster below.
+
+[![Diamonty poster: Trapping Light in Diamond — The NV Center as a Room-Temperature Qubit](poster/diamonty_poster_preview.png)](poster/diamonty_poster.pdf)
+
+*Click the image for the full-resolution PDF ([`poster/diamonty_poster.pdf`](poster/diamonty_poster.pdf)).*
+
 ## Motivation
 
 The nitrogen-vacancy (NV) center in diamond is one of the most promising
@@ -117,16 +124,16 @@ The `slides/` directory contains a Touying/Typst presentation
 - All results above, with figures and tables
 - Comparison of PBE vs HSE06 across every property
 
-## Experimental references
+## NV center results (see poster)
 
-- Lattice constant: 3.56683 Å at 300 K → rounded to 3.567 Å
-  (TODO: add citation)
-- Indirect band gap: 5.47 eV at 300 K
-  (TODO: add citation — C.D. Clark et al., Proc. R. Soc. Lond. A 277, 312, 1964)
+After the bulk study, the project went on to the NV center itself:
 
-## Next steps
+- Built the NV supercell (N substitution + adjacent C vacancy)
+- Formation energies across charge states q = −3 … +2: NV⁻ is the most
+  stable state for E_F > 2.64 eV, which covers N-doped diamond
+- Transition levels ε(0/+) = 0.98 eV and ε(0/−) = 2.64 eV
+- Kohn-Sham level diagram: spin-triplet (S = 1) ground state, ³A₂ → ³E transition
+- Computed zero-phonon line: ZPL = 2.23 eV (λ ≈ 557 nm), against 1.945 eV
+  in experiment
 
-1. Band structure along high-symmetry k-path (Γ→X→W→K→Γ→L→U→W→L→K)
-2. Single-atom substitutional defects (NV⁻ center)
-3. Formation energies and charge-state transition levels
-4. Excited-state forces for photoluminescence modeling
+Future work: spin coherence time calculations.
