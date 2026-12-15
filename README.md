@@ -1,6 +1,7 @@
 # Diamonty
 
-**A DFT study of diamond for NV-center quantum technologies.**
+**Computing from first principles why the NV⁻ center in diamond works as a
+room-temperature qubit.**
 
 > **Status: finished.** The full study, from bulk diamond to the NV⁻ center,
 > is summarized in the poster below.
@@ -9,51 +10,59 @@
 
 *Click the image for the full-resolution PDF ([`poster/diamonty_poster.pdf`](poster/diamonty_poster.pdf)).*
 
-## Motivation
+## Abstract
 
-The nitrogen-vacancy (NV) center in diamond is one of the most promising
-platforms for room-temperature quantum computing, sensing, and
-communication. Its spin state can be initialized, manipulated, and read
-out optically — but designing devices around it requires a deep
-understanding of the host material itself.
+The negatively charged nitrogen-vacancy center (NV⁻) in diamond is a spin
+qubit that can be initialized and read out with visible light at room
+temperature. This makes it a leading platform for quantum sensing. We use
+density functional theory (VASP, PAW method) to compute the properties
+behind that optical spin readout. First we validate the setup on bulk
+diamond. With a 500 eV cutoff and a 10×10×10 k-mesh, both PBE and HSE06
+reproduce the lattice constant within 0.6%. Only HSE06 recovers the band
+gap: it gives 5.37 eV against 5.47 eV in experiment, while PBE gives
+4.16 eV. We then build the NV center in a diamond supercell and compute its
+formation energy in six charge states (q = −3 … +2). NV⁻ is the most stable
+charge state for Fermi levels above 2.64 eV, which covers nitrogen-doped
+diamond. The transition levels are ε(+/0) = 0.98 eV and ε(0/−) = 2.64 eV.
+Its Kohn-Sham levels show the C₃ᵥ splitting of the dangling bonds into
+in-gap a₁ and e states, and a spin-triplet (S = 1) ground state. A
+constrained-occupation (ΔSCF) calculation of the ³A₂ → ³E transition gives
+a zero-phonon line of 2.23 eV (557 nm), 0.29 eV above the experimental
+1.945 eV (637 nm). Together these results confirm from first principles
+that NV⁻ is the thermodynamically stable charge state and that it can be
+addressed optically with visible light.
 
-Before studying the defect, we must understand the *perfect crystal*.
+## Why a defect in diamond can be a qubit
 
-## What this project does
+Superconducting qubits only work close to absolute zero, which makes them
+expensive and hard to scale. Point defects in wide-gap crystals are a
+room-temperature alternative. In the NV center, a nitrogen atom replaces a
+carbon and the carbon next to it is missing. The defect traps electrons in
+states deep inside diamond's 5.5 eV gap, where they are cut off from the
+host crystal. Their spin can be set and read out with green light.
 
-This is a systematic density functional theory (DFT) study of bulk diamond
-using the **VASP** plane-wave code. We characterize the ground-state
-properties that set the stage for defect calculations:
+A calculation of the defect can only be trusted if it gets the perfect
+crystal right first. So the project has two parts: bulk diamond first, then
+the NV center.
 
-1. **Convergence of computational parameters** — What plane-wave cutoff
-   and k-point density are needed for converged total energies?
-2. **Lattice structure** — How well do PBE (GGA) and HSE06 (hybrid)
-   functionals reproduce the experimental lattice constant?
-3. **Electronic structure** — Density of states (DOS), orbital-projected
-   local DOS, and the fundamental band gap. How does the choice of
-   exchange-correlation functional affect the predicted gap?
+## Part 1: Getting perfect diamond right
 
-The project bridges *methodology* (how to converge a VASP calculation for
-diamond) with *physics* (what the results tell us about bonding and
-electronic structure).
+### Converging the calculation: 500 eV cutoff and a 10×10×10 mesh
 
-## Methodology
+We converged the plane-wave cutoff (ENCUT) and the k-point density on the
+total energy. Then we used the same settings for both functionals, so the
+differences between PBE and HSE06 come from the functional alone.
 
-| Detail | Value |
+| Setting | Value |
 |---|---|
 | Code | VASP 6.x (PAW method) |
-| Pseudopotential | PAW_PBE (C) — same for both functionals |
+| Pseudopotential | PAW_PBE (C), the same for both functionals |
 | Functionals | PBE (GGA) and HSE06 (screened hybrid, 25% exact exchange) |
 | ENCUT | 500 eV (production), converged to < 1 meV/atom |
 | k-mesh | 10×10×10 Γ-centered (production) |
 | Crystal | Diamond, Fd3̄m, 2 atoms per primitive cell |
 
-All raw VASP output files (OUTCAR, DOSCAR, PROCAR, EIGENVAL, CONTCAR)
-are included under `data/`.
-
-## Key Findings
-
-### Lattice constant
+### Both functionals get the lattice constant within 1%
 
 | Functional | a (Å) | Deviation from exp. |
 |---|---|---|
@@ -61,11 +70,11 @@ are included under `data/`.
 | HSE06 | 3.548 | −0.53% |
 | Experiment | 3.567 | — |
 
-PBE slightly overestimates the lattice constant (typical GGA behavior);
-HSE06 slightly underestimates it. Both are within 1% of experiment, which
-is excellent for DFT.
+PBE overestimates the lattice constant slightly, which is typical of GGA.
+HSE06 underestimates it slightly. Both are within 1% of experiment, which is
+excellent for DFT.
 
-### Band gap
+### Only HSE06 gets the band gap
 
 | Functional | E_g (eV) | Deviation from exp. |
 |---|---|---|
@@ -73,18 +82,18 @@ is excellent for DFT.
 | HSE06 | 5.37 | −1.8% |
 | Experiment | 5.47 | — |
 
-The well-known *GGA band gap problem* is on full display: PBE underestimates
-the indirect gap by nearly a quarter. HSE06 recovers it almost exactly —
-the 25% exact Hartree-Fock exchange largely cancels the self-interaction
-error that plagues semi-local functionals.
+This is the well-known *GGA band gap problem*: PBE underestimates the
+indirect gap by almost a quarter. HSE06 recovers it almost exactly, because
+its 25% of exact Hartree-Fock exchange cancels most of the self-interaction
+error of semi-local functionals.
 
-### Density of states
+### The density of states has the same shape with both functionals
 
-Both functionals produce qualitatively identical DOS: a clear gap at the
-Fermi level, with the valence band centered around −5 eV and the conduction
-band above +5 eV. The only difference is the *width* of the gap.
+Both functionals give the same picture: a clear gap at the Fermi level, the
+valence band centered around −5 eV and the conduction band above +5 eV. Only
+the *width* of the gap changes.
 
-### Local DOS (orbital projection)
+### The s/p bonding character does not depend on the functional
 
 Integrated orbital weights from PROCAR (lm-decomposed, PAW sphere):
 
@@ -94,46 +103,91 @@ Integrated orbital weights from PROCAR (lm-decomposed, PAW sphere):
 | p | 1.74 | 1.76 |
 | s/p ratio | 0.48 | 0.48 |
 
-Both carbon atoms in the primitive cell are symmetry-equivalent and give
-identical projections. The s/p ratio reflects mixed *sp*-bonding character
-in the occupied bands. Crucially, the orbital decomposition is **invariant
-under choice of functional** — the electronic structure *topology* is
-robust, even when the gap is not.
+The two carbon atoms in the primitive cell are equivalent by symmetry and
+give the same projections. The s/p ratio shows mixed *sp* bonding in the
+occupied bands. This orbital makeup is **the same with both functionals**:
+the character of the bonds is robust even when the gap is not.
 
-## Interpretation
+### What carries over to the defect: PBE for geometry, HSE06 for electrons
 
-The results illustrate a broader principle in computational materials
-science: **structural properties are cheap and reliable with GGA, but
-electronic properties — especially band gaps — require hybrids.** For
-the NV center project, this means:
+Structural properties are cheap and reliable with GGA. Electronic
+properties, especially band gaps, need a hybrid functional. For the NV
+center this means:
 
-- **PBE** is sufficient for geometry relaxation and convergence studies.
-- **HSE06** (or beyond) is necessary for accurate defect levels, optical
-  transitions, and spin properties.
+- **PBE** is enough for convergence tests and for relaxing the geometry.
+- **HSE06** (or better) is needed for defect levels, optical transitions and
+  spin properties.
 
-A practical workflow: converge and relax with PBE, then compute electronic
-properties with HSE06 on the PBE-relaxed geometry.
+The workflow is to converge and relax with PBE, then compute the electronic
+properties with HSE06 on the PBE geometry.
 
-## Presentation
+## Part 2: Building the NV center and finding out what it does
 
-The `slides/` directory contains a Touying/Typst presentation
-(`main.typ` → `main.pdf`) covering:
+### Putting the defect in a supercell
 
-- Theoretical background (Kohn-Sham equations, pseudopotentials, SCF cycle)
-- Convergence methodology (why ENCUT and k-points matter)
-- All results above, with figures and tables
-- Comparison of PBE vs HSE06 across every property
+We replaced one carbon in a diamond supercell with nitrogen and removed the
+neighboring carbon. We also checked how the formation energy changes with
+the size of the supercell.
 
-## NV center results (see poster)
+### NV⁻ is the stable charge state in nitrogen-doped diamond
 
-After the bulk study, the project went on to the NV center itself:
+The formation energy of the defect in charge state q is
 
-- Built the NV supercell (N substitution + adjacent C vacancy)
-- Formation energies across charge states q = −3 … +2: NV⁻ is the most
-  stable state for E_F > 2.64 eV, which covers N-doped diamond
-- Transition levels ε(0/+) = 0.98 eV and ε(0/−) = 2.64 eV
-- Kohn-Sham level diagram: spin-triplet (S = 1) ground state, ³A₂ → ³E transition
-- Computed zero-phonon line: ZPL = 2.23 eV (λ ≈ 557 nm), against 1.945 eV
-  in experiment
+E_f(q) = E_def(q) − E_perf − Σᵢ nᵢμᵢ + q(E_VBM + E_F) + E_corr
 
-Future work: spin coherence time calculations.
+The terms are, in order: the total energies of the defect and perfect
+cells, the chemical potentials of the atoms added or removed, the electron
+reservoir at Fermi level E_F, and a finite-size charge correction. We
+computed it for q = −3 … +2.
+
+- The most stable state is NV⁺ below E_F = 0.98 eV, NV⁰ between 0.98 and
+  2.64 eV, and **NV⁻ above 2.64 eV**.
+- Transition levels: ε(+/0) = 0.98 eV and ε(0/−) = 2.64 eV.
+- Nitrogen-doped diamond has its Fermi level in the NV⁻ range, so NV⁻ is the
+  charge state found in real samples.
+
+### Symmetry splits the dangling bonds into a₁ and e states
+
+The defect has C₃ᵥ symmetry: a 120° rotation about the N–vacancy axis maps
+the three carbon dangling bonds onto each other. Together with the nitrogen
+lone pair, they form two a₁ levels and a doubly degenerate e pair. One a₁
+sinks into the valence band and is always filled. The other a₁ and the e
+pair sit in the gap, and these are the states that matter. In NV⁻ the e pair
+holds two unpaired electrons with parallel spins, which gives the
+**spin-triplet (S = 1) ground state** that makes the qubit.
+
+### A 2.23 eV zero-phonon line puts the readout in visible light
+
+We used ΔSCF to put the defect in its excited state: one spin-down electron
+moves from the filled in-gap a₁ level to the e level, which is the
+³A₂ → ³E transition. The zero-phonon line is the total-energy difference
+between the excited and the ground state:
+
+| | ZPL (eV) | Wavelength |
+|---|---|---|
+| This work (ΔSCF) | 2.23 | ≈ 557 nm |
+| Experiment | 1.945 | 637 nm |
+
+The computed line is 0.29 eV too high, but it is still in the visible range.
+That confirms the NV⁻ transition can be driven with visible light, which is
+what optical spin readout relies on.
+
+## Next: how long does the spin stay coherent?
+
+A qubit is only useful while its spin keeps its state. The natural next step
+is to compute the spin coherence time of NV⁻.
+
+## Where everything lives
+
+- **`poster/`**: the poster as a PDF, its SVG source and the preview image.
+- **`slides/`**: a Touying/Typst talk (`main.typ` → `main.pdf`). It covers
+  Kohn-Sham theory, pseudopotentials, the SCF cycle, why ENCUT and k-points
+  matter, and the PBE vs HSE06 comparison for every bulk property.
+- **`src/`**: Python scripts (pymatgen, numpy, matplotlib) that parse the
+  VASP output and make the figures. `diamonty.py` holds the analysis:
+  convergence, DOS/LDOS, band structure, formation energies, defect levels,
+  spin states and ZPL. `main.py` chooses what to run, and `constants.py`
+  sets the data paths.
+- **Raw VASP output** (OUTCAR, DOSCAR, PROCAR, EIGENVAL, CONTCAR,
+  vasprun.xml) is not in git. The scripts expect the bulk runs under `data/`
+  and the NV runs in a sibling `../diamonty/` folder.
