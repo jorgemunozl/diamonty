@@ -1,7 +1,19 @@
 # Diamonty
 
-**Computing from first principles why the NV⁻ center in diamond works as a
-room-temperature qubit.**
+A nitrogen atom next to a missing carbon turns diamond into a qubit that
+works at room temperature and is read out with a laser. This project uses
+DFT (VASP) to show why.
+
+First, bulk diamond, to test the method. PBE and HSE06 both get the lattice
+constant within 0.6%, but only HSE06 gets the band gap (5.37 eV vs. 5.47 eV
+measured; PBE gives 4.16 eV). Then the defect. Out of six charge states,
+NV⁻ is the stable one for any Fermi level above 2.64 eV, which is where
+nitrogen-doped diamond sits. Its in-gap levels hold two unpaired electrons,
+a spin triplet. Lifting one electron to the next level gives a zero-phonon
+line of 2.23 eV (557 nm; 637 nm measured), in visible light.
+
+**A stable charge, a spin to store information and a visible-light
+transition to read it: that is a room-temperature qubit.**
 
 > **Status: finished.** The full study, from bulk diamond to the NV⁻ center,
 > is summarized in the poster below.
@@ -9,28 +21,6 @@ room-temperature qubit.**
 [![Diamonty poster: Trapping Light in Diamond — The NV Center as a Room-Temperature Qubit](poster/diamonty_poster_preview.png)](poster/diamonty_poster.pdf)
 
 *Click the image for the full-resolution PDF ([`poster/diamonty_poster.pdf`](poster/diamonty_poster.pdf)).*
-
-## Abstract
-
-The negatively charged nitrogen-vacancy center (NV⁻) in diamond is a spin
-qubit that can be initialized and read out with visible light at room
-temperature. This makes it a leading platform for quantum sensing. We use
-density functional theory (VASP, PAW method) to compute the properties
-behind that optical spin readout. First we validate the setup on bulk
-diamond. With a 500 eV cutoff and a 10×10×10 k-mesh, both PBE and HSE06
-reproduce the lattice constant within 0.6%. Only HSE06 recovers the band
-gap: it gives 5.37 eV against 5.47 eV in experiment, while PBE gives
-4.16 eV. We then build the NV center in a diamond supercell and compute its
-formation energy in six charge states (q = −3 … +2). NV⁻ is the most stable
-charge state for Fermi levels above 2.64 eV, which covers nitrogen-doped
-diamond. The transition levels are ε(+/0) = 0.98 eV and ε(0/−) = 2.64 eV.
-Its Kohn-Sham levels show the C₃ᵥ splitting of the dangling bonds into
-in-gap a₁ and e states, and a spin-triplet (S = 1) ground state. A
-constrained-occupation (ΔSCF) calculation of the ³A₂ → ³E transition gives
-a zero-phonon line of 2.23 eV (557 nm), 0.29 eV above the experimental
-1.945 eV (637 nm). Together these results confirm from first principles
-that NV⁻ is the thermodynamically stable charge state and that it can be
-addressed optically with visible light.
 
 ## Why a defect in diamond can be a qubit
 
